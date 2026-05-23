@@ -12,6 +12,8 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <org-eclipse-jetty.jetty-server.version>12.0.12</org-eclipse-jetty.jetty-server.version>
+        <org-eclipse-jetty.jetty-http.version>12.0.12</org-eclipse-jetty.jetty-http.version>
     </properties>
 
     <dependencies>
@@ -34,8 +36,7 @@
                 <version>3.4.1</version>
                 <configuration>
                     <transformers>
-                        <transformer
-                                implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                        <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
                             <mainClass>MainServer</mainClass> <!-- Here you should put the main class of your application -->
                         </transformer>
                     </transformers>
@@ -61,4 +62,18 @@
             </plugin>
         </plugins>
     </build>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.eclipse.jetty</groupId>
+                <artifactId>jetty-server</artifactId>
+                <version>${org-eclipse-jetty.jetty-server.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.eclipse.jetty</groupId>
+                <artifactId>jetty-http</artifactId>
+                <version>${org-eclipse-jetty.jetty-http.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 </project>
